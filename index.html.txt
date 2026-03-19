@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポーカーレンジアプリ</title>
+
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont;
+  margin: 0;
+  background: #111;
+  color: white;
+}
+
+/* ヘッダー */
+.header {
+  padding: 15px;
+  text-align: center;
+  font-size: 20px;
+  background: #1c1c1e;
+  font-weight: bold;
+}
+
+/* タブ */
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  background: #2c2c2e;
+}
+.tab {
+  padding: 10px 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab.active {
+  background: #007aff;
+}
+
+/* テーブル */
+.container {
+  padding: 10px;
+}
+
+table {
+  border-collapse: collapse;
+  margin: auto;
+}
+
+td {
+  width: 34px;
+  height: 34px;
+  text-align: center;
+  font-size: 11px;
+  border: 1px solid #333;
+  cursor: pointer;
+}
+
+/* 色 */
+.strong { background: #7e57c2; }
+.utg { background: #ef5350; }
+.ep { background: #ffca28; }
+.lj { background: #66bb6a; }
+.co { background: #42a5f5; }
+.btn { background: #fafafa; color: black; }
+.fold { background: #555; }
+
+.call {
+  outline: 2px solid #ff4081;
+}
+
+/* モーダル */
+.modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #1c1c1e;
+  padding: 20px;
+  border-radius: 15px 15px 0 0;
+  display: none;
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal h3 {
+  margin: 0 0 10px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+
+.raise { background: #ff3b30; }
+.call-b { background: #34c759; }
+.open { background: #ffcc00; color: black;}
+.fold-b { background: #8e8e93; }
+
+/* ボタン */
+.close {
+  margin-top: 10px;
+  padding: 10px;
+  background: #007aff;
+  border: none;
+  width: 100%;
+  color: white;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🃏 ポーカーレンジ</div>
+
+<div class="tabs">
+  <div class="tab active">UTG</div>
+  <div class="tab">EP</div>
+  <div class="tab">LJ</div>
+  <div class="tab">CO</div>
+  <div class="tab">BTN</div>
+</div>
+
+<div class="container">
+<table>
+<tr>
+<td class="strong" data-hand="AA" data-action="レイズ">AA</td>
+<td class="strong" data-hand="AKs" data-action="レイズ">AKs</td>
+<td class="utg" data-hand="AQs" data-action="レイズ">AQs</td>
+<td class="utg" data-hand="AJs" data-action="レイズ">AJs</td>
+<td class="utg" data-hand="ATs" data-action="レイズ">ATs</td>
+<td class="lj" data-hand="A9s" data-action="オープン">A9s</td>
+<td class="lj" data-hand="A8s" data-action="オープン">A8s</td>
+<td class="lj" data-hand="A7s" data-action="オープン">A7s</td>
+<td class="lj" data-hand="A6s" data-action="オープン">A6s</td>
+<td class="lj" data-hand="A5s" data-action="オープン">A5s</td>
+<td class="lj" data-hand="A4s" data-action="オープン">A4s</td>
+<td class="lj" data-hand="A3s" data-action="オープン">A3s</td>
+<td class="lj" data-hand="A2s" data-action="オープン">A2s</td>
+</tr>
+</table>
+</div>
+
+<!-- モーダル -->
+<div class="modal" id="modal">
+  <h3 id="hand"></h3>
+  <div id="action"></div>
+  <button class="close" onclick="closeModal()">閉じる</button>
+</div>
+
+<script>
+const cells = document.querySelectorAll("td");
+const modal = document.getElementById("modal");
+const handEl = document.getElementById("hand");
+const actionEl = document.getElementById("action");
+
+/* クリックイベント */
+cells.forEach(cell => {
+  cell.addEventListener("click", () => {
+    const hand = cell.dataset.hand;
+    const action = cell.dataset.action;
+
+    handEl.textContent = "🃏 " + hand;
+
+    let badge = "";
+    if(action === "レイズ") badge = "raise";
+    if(action === "コール") badge = "call-b";
+    if(action === "オープン") badge = "open";
+    if(action === "フォールド") badge = "fold-b";
+
+    actionEl.innerHTML = `<span class="badge ${badge}">${action}</span>`;
+    modal.classList.add("show");
+  });
+});
+
+/* モーダル閉じる */
+function closeModal(){
+  modal.classList.remove("show");
+}
+
+/* タブ切替（見た目だけ） */
+const tabs = document.querySelectorAll(".tab");
+tabs.forEach(tab=>{
+  tab.addEventListener("click", ()=>{
+    tabs.forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active");
+  });
+});
+</script>
+
+</body>
+</html>
